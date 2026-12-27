@@ -1,0 +1,35 @@
+meta {
+  name: 06 Partial update (PATCH)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: token={{token}}
+}
+
+body:json {
+  {
+    "firstname": "Patched",
+    "totalprice": 77
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.firstname: eq Patched
+  res.body.totalprice: eq 77
+}
+
+tests {
+  test("untouched fields keep their PUT values", function () {
+    expect(res.body.additionalneeds).to.equal("Late checkout");
+    expect(res.body.depositpaid).to.equal(false);
+  });
+}

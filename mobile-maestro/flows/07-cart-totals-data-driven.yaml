@@ -1,0 +1,30 @@
+# Data-driven: the same cart-total check runs once per data row.
+# Each row is a runFlow with its own env; add rows to extend coverage.
+appId: com.saucelabs.mydemoapp.android
+name: Cart totals - data driven
+tags:
+  - regression
+---
+- runFlow:
+    file: subflows/check-cart-total.yaml
+    env:
+      PRODUCT: "Sauce Labs Onesie"
+      SORT: "priceAscCL"
+      QTY_CLICKS: 2
+      EXPECTED_ITEMS: "3 Items"
+      EXPECTED_TOTAL: "\\$ 23\\.97"
+- runFlow:
+    file: subflows/check-cart-total.yaml
+    env:
+      PRODUCT: "Sauce Labs Fleece Jacket"
+      SORT: "priceDesCL"
+      QTY_CLICKS: 1
+      EXPECTED_ITEMS: "2 Items"
+      EXPECTED_TOTAL: "\\$ 99\\.98"
+- runFlow:
+    file: subflows/check-cart-total.yaml
+    env:
+      PRODUCT: "Sauce Labs Backpack \\(red\\)"
+      QTY_CLICKS: 0
+      EXPECTED_ITEMS: "1 Items"
+      EXPECTED_TOTAL: "\\$ 29\\.99"

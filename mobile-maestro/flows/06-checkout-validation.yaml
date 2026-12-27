@@ -1,0 +1,32 @@
+# Shipping form: submitting empty required fields shows an error per field.
+appId: com.saucelabs.mydemoapp.android
+name: Checkout - shipping form validation
+tags:
+  - regression
+env:
+  USERNAME: bod@example.com
+  PASSWORD: "10203040"
+---
+- runFlow: subflows/reset-app.yaml
+- runFlow:
+    file: subflows/add-to-cart.yaml
+    env:
+      PRODUCT: "Sauce Labs Backpack \\(orange\\)"
+- tapOn:
+    id: "cartRL"
+- tapOn: "Proceed To Checkout"
+# Checkout asks for login on this screen
+- runFlow: subflows/login-form.yaml
+- assertVisible: "Enter a shipping address"
+- tapOn:
+    id: "paymentBtn"
+- assertVisible: "Please provide your full name\\."
+- assertVisible: "Please provide your address\\."
+- assertVisible: "Please provide your city\\."
+- assertVisible:
+    id: "zipErrorTV"
+- assertVisible:
+    id: "countryErrorTV"
+- takeScreenshot: output/screenshots/06-shipping-errors
+# Still on the shipping step
+- assertNotVisible: "Enter a payment method"

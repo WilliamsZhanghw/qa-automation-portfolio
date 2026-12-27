@@ -1,0 +1,20 @@
+# Fill the card form with a test card number.
+appId: com.saucelabs.mydemoapp.android
+---
+- assertVisible: "Enter a payment method"
+- tapOn:
+    id: "nameET"
+- inputText: ${CARD_NAME || 'Jane Doe'}
+- hideKeyboard
+- tapOn:
+    id: "cardNumberET"
+- inputText: ${CARD_NUMBER || '4111111111111111'}
+- hideKeyboard
+- tapOn:
+    id: "expirationDateET"
+- inputText: ${CARD_EXP || '1230'}
+- hideKeyboard
+- tapOn:
+    id: "securityCodeET"
+- inputText: ${CARD_CVV || '123'}
+- hideKeyboard

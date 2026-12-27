@@ -1,0 +1,30 @@
+# KNOWN DEFECT (excluded from normal runs via the "known-defect" tag).
+# Steps: default catalog order -> open the 7th product ("Sauce Labs Bike Light").
+# Expected: product details page opens.
+# Actual (v2.3.0): app crashes with
+#   java.lang.ArrayIndexOutOfBoundsException: length=6; index=6
+#   at ProductCatalogFragment.lambda$setAdapter$0 (ProductCatalogFragment.java:156)
+# The index is the product's position in the default list, so every product
+# after the 6th crashes (Bolt T-Shirt: index=7, Fleece Jacket: 12, Onesie: 18).
+# Position 1 (Backpack (green)) crashes too, with a NullPointerException.
+# This flow asserts the EXPECTED behaviour, so it fails until the app is fixed.
+# Run it explicitly:  maestro test flows/08-known-defect-catalog-crash.yaml
+appId: com.saucelabs.mydemoapp.android
+name: Known defect - catalog crash on 7th product
+tags:
+  - known-defect
+---
+- runFlow: subflows/reset-app.yaml
+- scrollUntilVisible:
+    element:
+      text: "Sauce Labs Bike Light"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "productIV"
+    childOf:
+      containsChild:
+        text: "Sauce Labs Bike Light"
+- assertVisible:
+    id: "productTV"
+    text: "Sauce Labs Bike Light"

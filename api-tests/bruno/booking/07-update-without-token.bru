@@ -1,0 +1,21 @@
+meta {
+  name: 07 Update without token is forbidden
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "firstname": "Hacker"
+  }
+}
+
+assert {
+  res.status: eq 403
+}

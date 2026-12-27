@@ -1,0 +1,42 @@
+# Login validation: empty fields, locked-out user.
+appId: com.saucelabs.mydemoapp.android
+name: Login - negative cases
+tags:
+  - regression
+---
+- runFlow: subflows/reset-app.yaml
+- tapOn:
+    id: "menuIV"
+- tapOn: "Log In"
+- assertVisible:
+    id: "loginTV"
+
+# 1. Empty username
+- tapOn:
+    id: "loginBtn"
+- assertVisible:
+    id: "nameErrorTV"
+    text: "Username is required"
+- takeScreenshot: output/screenshots/05-empty-username
+
+# 2. Username but no password
+- tapOn:
+    id: "nameET"
+- inputText: "bod@example.com"
+- hideKeyboard
+- tapOn:
+    id: "loginBtn"
+- assertVisible:
+    id: "passwordErrorTV"
+    text: "Enter Password"
+
+# 3. Locked-out user
+- runFlow:
+    file: subflows/login.yaml
+    env:
+      USERNAME: "alice@example.com"
+      PASSWORD: "10203040"
+- assertVisible:
+    id: "passwordErrorTV"
+    text: "Sorry this user has been locked out\\."
+- takeScreenshot: output/screenshots/05-locked-out

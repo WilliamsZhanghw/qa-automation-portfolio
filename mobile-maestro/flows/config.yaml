@@ -1,0 +1,8 @@
+# Maestro workspace config
+flows:
+  - "*.yaml"
+excludeTags:
+  - wip
+  - known-defect
+executionOrder:
+  continueOnFailure: true

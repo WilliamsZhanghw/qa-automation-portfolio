@@ -1,0 +1,11 @@
+# Fresh app state for every test: wipe data, relaunch, wait for catalog.
+appId: com.saucelabs.mydemoapp.android
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "productTV"
+      text: "Products"
+    timeout: 15000

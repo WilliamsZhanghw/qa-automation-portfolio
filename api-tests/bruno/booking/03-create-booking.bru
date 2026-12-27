@@ -1,0 +1,51 @@
+meta {
+  name: 03 Create booking
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/booking
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "firstname": "{{firstname}}",
+    "lastname": "Bruno",
+    "totalprice": 150,
+    "depositpaid": true,
+    "bookingdates": {
+      "checkin": "2031-03-10",
+      "checkout": "2031-03-14"
+    },
+    "additionalneeds": "Breakfast"
+  }
+}
+
+script:pre-request {
+  // unique name per run so the collection never collides with other users' data
+  bru.setVar("firstname", "Qa" + Date.now().toString(36));
+}
+
+assert {
+  res.status: eq 200
+  res.body.bookingid: isNumber
+  res.body.booking.lastname: eq Bruno
+  res.body.booking.totalprice: eq 150
+}
+
+script:post-response {
+  bru.setVar("bookingid", res.body.bookingid);
+}
+
+tests {
+  test("echoes the booking we sent", function () {
+    expect(res.body.booking.firstname).to.equal(bru.getVar("firstname"));
+    expect(res.body.booking.bookingdates).to.eql({ checkin: "2031-03-10", checkout: "2031-03-14" });
+  });
+  test("responds within SLA", function () {
+    expect(res.getResponseTime()).to.be.below(Number(bru.getEnvVar("slaMs")));
+  });
+}

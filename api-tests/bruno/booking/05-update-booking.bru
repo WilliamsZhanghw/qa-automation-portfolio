@@ -1,0 +1,42 @@
+meta {
+  name: 05 Full update (PUT)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: token={{token}}
+}
+
+body:json {
+  {
+    "firstname": "{{firstname}}",
+    "lastname": "Bruno",
+    "totalprice": 420,
+    "depositpaid": false,
+    "bookingdates": {
+      "checkin": "2031-04-01",
+      "checkout": "2031-04-05"
+    },
+    "additionalneeds": "Late checkout"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalprice: eq 420
+  res.body.depositpaid: eq false
+  res.body.additionalneeds: eq Late checkout
+}
+
+tests {
+  test("dates replaced", function () {
+    expect(res.body.bookingdates.checkin).to.equal("2031-04-01");
+  });
+}

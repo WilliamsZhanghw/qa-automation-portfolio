@@ -1,0 +1,13 @@
+# One data row: reset, add PRODUCT with QTY_CLICKS extra units, check cart totals.
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow: reset-app.yaml
+- runFlow: add-to-cart.yaml
+- tapOn:
+    id: "cartRL"
+- assertVisible:
+    id: "itemsTV"
+    text: ${EXPECTED_ITEMS}
+- assertVisible:
+    id: "totalPriceTV"
+    text: ${EXPECTED_TOTAL}

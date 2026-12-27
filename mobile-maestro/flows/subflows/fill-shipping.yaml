@@ -1,0 +1,23 @@
+# Fill the shipping address form (defaults can be overridden with env).
+appId: com.saucelabs.mydemoapp.android
+---
+- assertVisible: "Enter a shipping address"
+- tapOn:
+    id: "fullNameET"
+- inputText: ${SHIP_NAME || 'Jane Doe'}
+- tapOn:
+    id: "address1ET"
+- inputText: ${SHIP_ADDRESS || '1 Main St'}
+- hideKeyboard
+- tapOn:
+    id: "cityET"
+- inputText: ${SHIP_CITY || 'Austin'}
+- hideKeyboard
+- tapOn:
+    id: "zipET"
+- inputText: ${SHIP_ZIP || '78701'}
+- hideKeyboard
+- tapOn:
+    id: "countryET"
+- inputText: ${SHIP_COUNTRY || 'United States'}
+- hideKeyboard

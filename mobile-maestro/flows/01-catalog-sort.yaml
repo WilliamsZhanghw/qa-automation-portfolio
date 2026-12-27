@@ -1,0 +1,50 @@
+# Catalog loads and every sort option reorders the grid correctly.
+appId: com.saucelabs.mydemoapp.android
+name: Catalog - browse and sort
+tags:
+  - smoke
+  - regression
+---
+- runFlow: subflows/reset-app.yaml
+- assertVisible:
+    id: "titleTV"
+    index: 0
+    text: "Sauce Labs Backpack"        # default order: name ascending
+- takeScreenshot: output/screenshots/01-catalog-default
+
+- tapOn:
+    id: "sortIV"
+- assertVisible: "Sort by:"
+- tapOn:
+    id: "priceAscCL"
+- assertVisible:
+    id: "titleTV"
+    index: 0
+    text: "Sauce Labs Onesie"
+- assertVisible:
+    id: "priceTV"
+    index: 0
+    text: "\\$ 7\\.99"
+
+- tapOn:
+    id: "sortIV"
+- tapOn:
+    id: "priceDesCL"
+- assertVisible:
+    id: "titleTV"
+    index: 0
+    text: "Sauce Labs Fleece Jacket"
+- assertVisible:
+    id: "priceTV"
+    index: 0
+    text: "\\$ 49\\.99"
+
+- tapOn:
+    id: "sortIV"
+- tapOn:
+    id: "nameDesCL"
+- assertVisible:
+    id: "titleTV"
+    index: 0
+    text: "Test\\.allTheThings\\(\\) T-Shirt \\(yellow\\)"
+- takeScreenshot: output/screenshots/01-catalog-name-desc

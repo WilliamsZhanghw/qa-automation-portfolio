@@ -1,0 +1,15 @@
+meta {
+  name: 09 Deleted booking is gone
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+}

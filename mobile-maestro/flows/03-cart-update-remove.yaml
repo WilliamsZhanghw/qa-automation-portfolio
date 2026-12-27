@@ -1,0 +1,50 @@
+# Cart: multiple products, quantity change recalculates total, remove empties cart.
+appId: com.saucelabs.mydemoapp.android
+name: Cart - update quantity and remove items
+tags:
+  - regression
+---
+- runFlow: subflows/reset-app.yaml
+- runFlow:
+    file: subflows/add-to-cart.yaml
+    env:
+      PRODUCT: "Sauce Labs Backpack"
+- back
+- runFlow:
+    file: subflows/add-to-cart.yaml
+    env:
+      PRODUCT: "Sauce Labs Onesie"
+      SORT: "priceAscCL"
+- tapOn:
+    id: "cartRL"
+- assertVisible: "My Cart"
+- assertVisible:
+    id: "itemsTV"
+    text: "2 Items"
+- assertVisible:
+    id: "totalPriceTV"
+    text: "\\$ 37\\.98"                 # 29.99 + 7.99
+
+# Increase the first line item to 2
+- tapOn:
+    id: "plusIV"
+    index: 0
+- assertVisible:
+    id: "itemsTV"
+    text: "3 Items"
+- assertVisible:
+    id: "totalPriceTV"
+    text: "\\$ 67\\.97"                 # 2 x 29.99 + 7.99
+- takeScreenshot: output/screenshots/03-cart-updated
+
+# Remove both lines
+- tapOn:
+    id: "removeBt"
+    index: 0
+- tapOn:
+    id: "removeBt"
+    index: 0
+- assertVisible:
+    id: "noItemTitleTV"
+    text: "No Items"
+- assertVisible: "Go Shopping"

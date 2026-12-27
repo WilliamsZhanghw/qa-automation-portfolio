@@ -1,0 +1,26 @@
+meta {
+  name: 04 Get booking by id
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.lastname: eq Bruno
+  res.body.depositpaid: eq true
+}
+
+tests {
+  test("matches what was created", function () {
+    expect(res.body.firstname).to.equal(bru.getVar("firstname"));
+  });
+  test("has the full booking shape", function () {
+    expect(res.body).to.have.all.keys("firstname", "lastname", "totalprice", "depositpaid", "bookingdates", "additionalneeds");
+  });
+}

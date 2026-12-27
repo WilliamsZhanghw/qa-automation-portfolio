@@ -1,0 +1,7 @@
+# Log in through the side menu. Expects USERNAME / PASSWORD env vars.
+appId: com.saucelabs.mydemoapp.android
+---
+- tapOn:
+    id: "menuIV"
+- tapOn: "Log In"
+- runFlow: login-form.yaml

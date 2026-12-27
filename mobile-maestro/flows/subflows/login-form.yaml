@@ -1,0 +1,15 @@
+# Fill and submit the login form on the current screen. Expects USERNAME / PASSWORD env vars.
+# Fields are cleared first so the subflow works even if an earlier step typed into them.
+appId: com.saucelabs.mydemoapp.android
+---
+- tapOn:
+    id: "nameET"
+- eraseText
+- inputText: ${USERNAME}
+- tapOn:
+    id: "passwordET"
+- eraseText
+- inputText: ${PASSWORD}
+- hideKeyboard
+- tapOn:
+    id: "loginBtn"

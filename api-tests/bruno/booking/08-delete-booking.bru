@@ -1,0 +1,19 @@
+meta {
+  name: 08 Delete booking
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/booking/{{bookingid}}
+  body: none
+  auth: none
+}
+
+headers {
+  Cookie: token={{token}}
+}
+
+assert {
+  res.status: eq 201
+}

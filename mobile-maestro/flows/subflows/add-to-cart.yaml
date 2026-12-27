@@ -1,0 +1,45 @@
+# Open a product from the catalog and add it to the cart.
+# Env:
+#   PRODUCT     product title (required)
+#   QTY_CLICKS  extra "+" taps before adding (default 0)
+#   SORT        optional sort option id (nameAscCL, nameDesCL, priceAscCL, priceDesCL).
+#               Workaround for a known app defect: products at grid position 1
+#               or >= 6 crash the app when opened (see README, "Defects found").
+#               Sorting first can make the target the 1st item (position 0).
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow:
+    when:
+      true: ${typeof SORT !== 'undefined' && SORT}
+    commands:
+      - tapOn:
+          id: "sortIV"
+      - tapOn:
+          id: ${SORT}
+- scrollUntilVisible:
+    element:
+      text: ${PRODUCT}
+    direction: DOWN
+    centerElement: true
+# Product titles are not clickable; tap the image that sits in the same card
+# as the title (card = parent that contains the title).
+- tapOn:
+    id: "productIV"
+    childOf:
+      containsChild:
+        text: ${PRODUCT}
+- extendedWaitUntil:
+    visible:
+      id: "cartBt"
+    timeout: 10000
+- repeat:
+    times: ${QTY_CLICKS || 0}
+    commands:
+      - tapOn:
+          id: "plusIV"
+- scrollUntilVisible:
+    element:
+      id: "cartBt"
+    direction: DOWN
+- tapOn:
+    id: "cartBt"
